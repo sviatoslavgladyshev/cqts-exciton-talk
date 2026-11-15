@@ -1,17 +1,16 @@
 # Speaker notes — 20-minute talk
 
-Generated from the `<aside>` notes in `index.html` (the same text appears in the presenter view, the **N** panel and the phone remote).
-The notes are deliberately fuller than a script (about 5,200 words for the main talk): the first paragraph of each slide is the spoken version, and the rest explains the mathematics, the physics and the experiments for questions.
-Timing cues in brackets add up to 20:00 (slide 2 has no cue in its preserved notes and takes 0:40): introduction 1:00 · motivation and applications 3:00 · bilayer graphene 3:45 · excitons 3:45 · results 6:00 · towards applications 1:15 · Ateno 0:20 · conclusion 0:55.
+Generated from the `<aside>` notes in `index.html` by `tools/make_speaker_notes.py` (the same text appears in the presenter view, the **N** panel and the phone remote).
+Each main slide's note starts with the timing cue and the spoken text, word for word as in `SCRIPT.md` (stage directions in parentheses). The part after *For questions* holds the mathematics, the precise numbers and the experimental details. Slide 2 keeps its original short note and takes 0:40.
+Timing cues add up to 19:20; with 0:40 for slide 2, whose note has no cue, the main talk is 20:00. About 4,500 words of notes for the main talk.
 Main talk: slides 1–22. Sources: 23. Backup: 24–57.
 
 ### 1. A Tale of Two Valleys: The Hidden Geometry of Excitons  
 
-[0:20] Title.
-The title borrows from Dickens, A Tale of Two Cities: here the two valleys are K and K′, and the hidden geometry is the Berry curvature of the excitons, which, as we will see, comes out opposite in the two valleys.
-The question of this talk is in blue: can we have topological excitons in biased bilayer graphene? By that I mean topology or quantum geometry of the exciton states themselves, as functions of the exciton's own centre-of-mass momentum Q, not the well-known topology of the electron bands.
-Since the last version of this talk I have carried out the calculation: a finite-momentum Bethe–Salpeter calculation in a four-orbital lattice model, followed by a non-Abelian Berry-curvature calculation for the lowest exciton states. So today the second half of the talk presents actual model results.
-I will start from devices that already move excitons and polaritons, go through the electrons and the excitons of biased bilayer graphene, present my calculation, and end with where it could lead. Throughout I will keep four things apart: established electronic topology, published exciton and polariton physics, my own numerical model results, and what is still open. The work is supervised by Dr. Marwa Mannai at CQTS, NYU Abu Dhabi.
+[0:25] Good afternoon. In this talk, the two valleys are K and K-prime in bilayer graphene, and the hidden geometry is the Berry curvature of the excitons that form there. The question I have been working on with Dr. Marwa Mannai is in blue: can we have topological excitons in biased bilayer graphene?
+For questions: The title borrows from Dickens, A Tale of Two Cities.
+By topological excitons I mean Berry curvature or topology of the exciton states themselves, as functions of the exciton's centre-of-mass momentum Q, not the well-known topology of the electron bands.
+Plan: devices that already move excitons and polaritons; the electrons of biased bilayer graphene; exciton theory; my own calculation (slides 14-19); possible applications. Throughout I keep apart established physics, published results by others, my own model results, and open questions.
 
 ### 2. Why excitons?  
 
@@ -19,163 +18,182 @@ An exciton is an electron and a hole bound together, so it carries energy but no
 
 ### 3. Excitons and polaritons already carry information.  
 
-[1:00] Before any mathematics: excitons and their light-dressed cousins, polaritons, are already used to move and process information in the lab. Four examples, all experiments, all at room temperature.
-First, the Michigan optoexcitonic switch: bare excitons in a WSe₂ monolayer, pushed along a one-dimensional guide by a light-engineered force and switched by a gate. Second, the integrated polariton transistor from IBM Research Zurich and collaborators: a polymer inside silicon-photonics cavities, two by two microns, switching in picoseconds with up to sixty-fold amplification. Third, polariton spin logic from Shi and colleagues: in a perovskite microcavity the circular polarization, which plays the role of spin, travels sixty microns, and they build a NOT gate and a spin-polarized beam splitter. Fourth, valley routing: a patterned perovskite lattice in which states from the two valleys travel in opposite directions along an interface.
-The tags matter. Three of the four are polaritons, not bare excitons. None is bilayer graphene. And none uses the Berry curvature of the exciton states themselves: the spin and valley effects here come from engineered photonic structures. Keep that in mind; my contribution is on the exciton side.
-The next slide is the experiment Dr. Mannai recommended to me, because it pushes the spin distance much further.
+[0:55] Excitons, and polaritons, which are excitons mixed with light, already carry information in the lab. Here are four room-temperature experiments.
+(Left to right.) Excitons in a WSe₂ monolayer, guided along a channel and switched by a gate. A polariton transistor on a chip that switches and amplifies light in picoseconds. Polariton spin carried sixty microns and used in a logic gate. And valley routing, where K and K-prime states travel in opposite directions.
+(Point to the tags.) Three of the four are polaritons, none is bilayer graphene, and none uses the Berry curvature of the excitons themselves. That is where my work fits.
+For questions: Jiang et al., ACS Nano 2025 (Michigan): bare excitons in a WSe₂ monolayer pushed along a one-dimensional guide by a light-engineered force and switched by a gate.
+Tassan et al., Light Sci. Appl. 2026 (IBM Research Zurich and collaborators): a polymer in silicon-photonics cavities, 2 × 2 µm², picosecond switching, amplification up to 60×.
+Shi et al., Nat. Mater. 2025: perovskite microcavity; circular polarization (the polariton spin) travels 60 µm; a NOT gate and a spin-polarized beam splitter.
+Jin et al., Nat. Commun. 2024: patterned perovskite valley-Hall lattice; topological kink states, gap about 9 meV; K and K′ states propagate in opposite directions. The topology is engineered into the photonic lattice, not intrinsic to the excitons.
 
 ### 4. Spin information travels 92 µm at room temperature.  
 
-[1:15] This is the paper Dr. Mannai pointed me to, published in Nature Materials on the second of November: Shang and colleagues, spin currents in polariton waveguides driven by bright and dark excitons.
-The headline: spin-polarized polariton currents propagate 92 ± 1 micrometres at room temperature, with ordinary non-resonant pumping and a degree of circular polarization above 75 %. The authors' briefing says this is one to two orders of magnitude further than electron spins travel, while the polaritons keep their nonlinearity, which is what one needs for spin logic.
-How it works, in three steps. One: WS₂ monolayers sit on a silicon nitride waveguide. The bright excitons, whose dipoles lie in the plane, couple strongly to the guided light and form polaritons. Because the photons are below the light cone they cannot leak out, so the polaritons live longer and move faster than in a vertical cavity.
-Two, and this is the surprise: WS₂ also has dark excitons with out-of-plane dipoles at lower energy. A normal off-resonant laser fills them, and they act as a built-in, linearly polarized source that feeds a coherent superposition of quasi-TE and quasi-TM waveguide modes. Normally you need resonant excitation or a condensate for that.
-Three: TE and TM modes propagate differently. This photonic spin–orbit coupling rotates linear polarization into circular as the polaritons spread: the optical spin Hall effect. In a square cavity it gives the eight-domain spin texture on the left, which has not been seen in vertical cavities. On the right, spin reaches across a hundred-micron cavity.
-Why it matters for applications: the authors propose concatenated spin logic gates and integrated spin-polaritonic circuits; they also list what is missing, such as spin amplifiers and memories.
-And the honest caveat, in the orange box. The mechanism is the spin–orbit coupling of light modes. It is not the non-Abelian exciton Berry curvature I will show, and the material is WS₂, not bilayer graphene. What I take from it is motivation: excitons can carry spin and valley information over long distances, and dark excitons can matter in a real device. Figure from the Nature Materials research briefing, copyright the authors.
+[1:15] This is the paper Dr. Mannai recommended, by Shang and colleagues in Nature Materials. The headline: spin-polarized polaritons travel ninety-two microns at room temperature, with an ordinary off-resonant laser.
+(Point to the steps.) Three ingredients. First, bright excitons in a WS₂ monolayer mix with light in a waveguide and form long-lived, fast polaritons. Second, WS₂ also has dark excitons. Ordinary pumping fills them, and they act as a built-in source for both TE and TM guided modes. Third, TE and TM modes propagate differently, which turns linear polarization into circular: the optical spin Hall effect. (Point to the maps.) That gives these eight spin domains, and spin reaching across a hundred-micron cavity.
+Long-range spin transport at room temperature is a step towards spin-polaritonic logic. (Orange box.) But the mechanism is the spin–orbit coupling of light in WS₂. It is not exciton Berry curvature, and it does not test my calculation. It is motivation.
+For questions: Shang et al., Nat. Mater. (published 2 November 2026), with a research briefing by Zúñiga-Pérez and Malpuech. Spin-polarized polariton currents propagate 92 ± 1 µm at room temperature, with non-resonant pumping and a degree of circular polarization above 75 %. The briefing says this is one to two orders of magnitude further than electron spins travel, while the polaritons keep their nonlinearity.
+Bright excitons have in-plane dipoles and couple to the guided modes of a SiN waveguide; the photons are below the light cone, so the polaritons live longer and move faster than in a vertical cavity.
+Dark excitons have out-of-plane dipoles at lower energy. Under off-resonant pumping they act as a linearly polarized source that feeds a coherent superposition of quasi-TE and quasi-TM modes; normally that needs resonant excitation or a condensate.
+Applications proposed by the authors: concatenated spin logic gates and integrated spin-polaritonic circuits; still missing are spin amplifiers and memories.
+Figure from the Nature Materials research briefing, © the authors.
 
 ### 5. Bilayer graphene already works inside a cavity.  
 
-[0:45] Why bilayer graphene? Because it is tunable with a gate, and because it has already been put inside a cavity.
-Left, an experiment published in Nature this year by Helmrich, Imamoğlu, Nova and colleagues at ETH Zürich. They put dual-gated AB bilayer graphene under a terahertz bow-tie resonator. The displacement field tunes the band gap through the cavity frequency, and they reach ultrastrong coupling, about forty percent of the photon frequency. Most strikingly, a cavity-induced, exciton-like state is pulled out of the continuum of electron–hole transitions: that is the lower polariton labelled LP. Two cautions: this binding is mediated by the cavity photons, at gaps of a few meV and at 5 K, and they did not resolve ordinary Coulomb excitons. So it is not the 70 meV exciton doublet of my calculation.
-Right, theory: Duarte and colleagues predict exciton-polaritons in biased bilayer graphene in an optical microcavity. The panel shows the upper and lower branches anticrossing with the exciton lines at a bias of 100 meV, which happens to be the bias I use. The bias changes the exciton energy, the light–matter mixing and the Rabi splitting. This is a prediction, not a measurement, and it treats the excitons through a fitted Elliott model, with no geometry.
-So the platform exists and the bias can tune it. What nobody had computed is the geometry of the exciton states themselves. To get there we need the electrons first.
+[0:45] Why bilayer graphene? Because a gate tunes its band gap, and it already works in a cavity.
+(Left.) This year, a group at ETH Zürich put gated bilayer graphene in a terahertz cavity and reached ultrastrong coupling. The cavity even creates an exciton-like state, but that binding comes from photons, at five kelvin, so it is not our exciton. (Right.) Duarte and colleagues predict exciton-polaritons whose branches are tuned by the bias, at the same hundred milli-electron-volts I use.
+What is missing is the geometry of the exciton states themselves.
+For questions: Helmrich et al., Nature 654, 361 (2026), ETH Zürich: dual-gated AB bilayer under a terahertz bow-tie resonator. The displacement field tunes the gap through the cavity frequency; coupling about 40 % of the photon frequency. A cavity-induced, exciton-like state (LP) is pulled out of the electron–hole continuum. The binding is photon-mediated, at gaps of a few meV and 5 K; ordinary Coulomb excitons were not resolved.
+Duarte et al., Phys. Rev. B 111, 075411 (2025): theory of exciton-polaritons in biased bilayer graphene in an optical microcavity; the bias changes the exciton energy, the Hopfield mixing and the Rabi splitting. Excitons enter through a fitted Elliott model, with no geometry. Not yet measured.
 
 ### 6. Four orbitals and one gate-controlled bias.  
 
-[1:10] The electronic starting point. AB bilayer graphene has four carbon sites per unit cell: A1 and B1 in the top layer, A2 and B2 in the bottom layer. B1 sits directly above A2, and that pair forms the strong vertical dimer bond γ1 = 0.4 eV. γ0 = 3 eV is the usual in-plane hopping, and γ3 = 0.3 eV is the skew hop between the two non-dimer sites, which causes trigonal warping.
-A perpendicular electric field is represented by a layer potential: +U/2 on the top layer and −U/2 on the bottom layer. That is the only place the gate enters the model.
-The matrix is written with the lattice structure factor g(k), the sum over the three nearest-neighbour vectors. This form is valid across the whole Brillouin zone, which the exciton calculation needs because the screening and exchange sums run over the entire zone, including both valleys K and K′. Near K, g is approximately −(√3a/2)(px − i py), and the matrix reduces exactly to the continuum Hamiltonian used in my earlier analytic work. The code checks this numerically to 10⁻¹¹ eV. The full continuum derivations are in Appendix A.
-This is the established tight-binding model of McCann and Koshino; the parameter values are standard, not fitted to a device.
+[1:10] To get there, we need the electrons first. (Point to the diagram.) AB bilayer graphene has four carbon sites per unit cell: A1 and B1 in the top layer, A2 and B2 in the bottom. Each site contributes one p-z orbital, so the tight-binding Hamiltonian is four by four.
+Gamma-zero, three electron-volts, is the in-plane hopping. Gamma-one, 0.4 electron-volts, couples B1 and A2, which sit directly on top of each other. Gamma-three is a weaker skew hopping that warps the bands. The gate enters in one place only: a potential of plus U over two on the top layer and minus U over two on the bottom.
+I use the lattice form over the whole Brillouin zone, because the exciton calculation involves both valleys. Near K it reduces to the familiar continuum model.
+For questions: g(k) is the sum over the three nearest-neighbour vectors of exp(ik·δ). Near K, g ≈ −(√3a/2)(pₓ − ip_y), and the matrix reduces exactly to the continuum Hamiltonian; the code checks this numerically to 10⁻¹¹ eV.
+The whole-zone form is needed because the screening and exchange sums run over the entire zone, including both valleys.
+This is the established tight-binding model of McCann and Koshino; the parameters are standard values, not fitted to a device. Continuum derivations are in Appendix A.
 
 ### 7. A band gap you can dial.  
 
-[1:05] The bands. Without bias the two low-energy bands touch at K and K′ and are approximately parabolic, with effective mass m* ≈ γ1/2v², because the dimer orbitals are pushed away to ±γ1. γ3 adds trigonal warping very close to the touching point (Appendix A).
-Switching on U opens a gap. The formula on the slide is the leading-order two-band result: E ≈ ±√(U²/4 + (ħ²p²/2m*)²). The full four-band result has a slight Mexican-hat shape, so the band edge sits on a small ring rather than exactly at K; the animation, from the four-band model, shows this as U sweeps up to 300 meV and back.
-Published DFT gives gaps up to about 300 meV at strong fields (Sauer and Pedersen). For the exciton calculation I fix U = 100 meV. In the discretized model the lowest electron–hole pair energy at Q = 0 is about 93 meV, which will be the continuum threshold in the results.
-Key point for later: the conduction and valence states near K and K′ are what the exciton is built from, so their energies and their wavefunctions both matter.
+[0:55] Without bias, the two low-energy bands touch at K and K-prime, with an approximately parabolic dispersion. Switching on U opens a gap of order U. (Point to the animation.) As U grows, the band edge moves off K onto a small ring: the Mexican-hat shape.
+Published calculations give gaps up to about three hundred milli-electron-volts; for the exciton calculation I fix U at one hundred.
+The key point for later: the exciton is built from these conduction and valence states. So the exciton calculation needs not only their energies, but also their Bloch eigenstates.
+For questions: Effective mass m* ≈ γ₁/2v², because the dimer orbitals are pushed away to ±γ₁. γ₃ adds trigonal warping close to the touching point (Appendix A).
+The formula on the slide is the leading two-band result, E ≈ ±√(U²/4 + (ħ²p²/2m*)²). The full four-band result has the slight Mexican-hat shape shown in the animation.
+Gaps up to about 300 meV at strong field: Sauer and Pedersen (DFT). In the discretized model at U = 100 meV, the lowest electron–hole pair energy at Q = 0 is about 93 meV, the continuum threshold used on slide 15.
 
-### 8. Electron Berry curvature and valley Chern numbers flip with the bias.  
+### 8. Electronic Berry curvature flips with the bias.  
 
-[1:30] Electronic topology, which is established physics; I re-derived it as my starting point.
-The Berry curvature Ω(k) of the conduction band acts like a magnetic field in momentum space. The animation shows it in both valleys as U sweeps from +100 to −100 meV: it is concentrated near the band edge, it has three lobes because of trigonal warping, it is opposite in K and K′ by time reversal, and it flips sign when the bias reverses.
-Integrating it over one valley gives the valley Chern number. For the conduction band, C(K) = −sgn U and C(K′) = +sgn U (two-band model, Appendix A, which also shows that trigonal warping does not change the result). So the total Chern number is zero — there is no quantum anomalous Hall effect — but the valley difference is ±2 and reverses with the gate. This is the origin of valley Hall physics and of topological kink states at domain walls in bilayer graphene.
-Important for what follows: these are properties of single electrons. They do not tell us the Berry curvature of an exciton as a function of its own momentum Q. That has to be computed separately, and that is what I did.
+[1:30] Now the electronic topology. This is established physics, which I re-derived as my starting point. Electronic Berry curvature describes how the phase of a Bloch state changes as k goes around a small loop; it acts like a magnetic field in momentum space.
+(Point to the animation.) Here it is concentrated near the band edge, it has three lobes because of trigonal warping, it is opposite in K and K-prime, and it flips sign when the bias reverses.
+Integrating it over one valley gives the valley Chern number: minus or plus one, depending on the sign of U. The two valleys cancel, so the total Chern number is zero, but the valley difference reverses with the gate. That is the origin of valley Hall physics in this material. [cut if late] It also explains topological kink states at domain walls.
+(Orange line.) All of this is about single electrons, in k. The exciton Berry curvature, as a function of the exciton momentum Q, has to be calculated separately.
+For questions: Conduction band, two-band model: C(K) = −sgn U and C(K′) = +sgn U. Appendix A derives this and shows that trigonal warping does not change it. The valley difference is ±2 and reverses with the gate.
+The animation is from my two-band model as U sweeps from +100 to −100 meV; blue is negative, red positive electronic Berry curvature.
+Opposite signs in K and K′ follow from time-reversal symmetry; the sign change with U follows from layer inversion.
 
 ### 9. The story, in one picture.  
 
-[0:45] This is my existing animation, unchanged: a cartoon, not a calculation.
-Light creates an electron in the conduction band and leaves a hole in the valence band. Coulomb attraction binds them into an exciton, a neutral composite that moves as one object.
-The picture draws the electron in the top layer and the hole in the bottom layer for clarity. In the real calculation each exciton state is a superposition of many electron–hole configurations, including both layers and both valleys.
-The sideways bend at the end is the question we want to answer: does the exciton band have Berry curvature that could deflect it? The next slides set up how to compute that.
+[0:45] This animation is a cartoon, not a calculation. Light excites an electron into the conduction band and leaves a hole behind. Their Coulomb attraction binds them into an exciton, which moves as one neutral object.
+(As the exciton bends.) The sideways bend at the end is the question of this talk: does the exciton band have a Berry curvature that could deflect it?
+For questions: The picture draws the electron in the top layer and the hole in the bottom layer for clarity. In the real calculation each exciton state is a superposition of many electron–hole configurations, including both layers and both valleys.
+The animation is kept unchanged from the earlier version of the talk.
 
 ### 10. A composite boson with its own momentum Q.  
 
-[0:30] What kind of particle is an exciton? Two fermions bound together. At low density, when the pairs do not overlap, they behave approximately as bosons; at high density the fermionic constituents matter again.
-A bare exciton is just the electron–hole pair; that is what this talk is about. An exciton-polariton additionally mixes in a cavity photon, so its dispersion, mass and lifetime are different. The device examples at the start were mostly polaritons, and the WS₂ experiment was polaritons too.
-The crucial new variable is Q, the centre-of-mass momentum of the pair. In my calculation I use the symmetric convention: the electron sits at k + Q/2 and the valence state is at k − Q/2, so the pair carries total momentum Q while k labels the relative motion. Each exciton state is a band E_S(Q), and exciton topology means Berry curvature and Chern numbers in Q, not in the electron momentum k.
+[0:30] Two kinds of particle to keep apart. A bare exciton is the bound electron–hole pair; an exciton-polariton also mixes in a cavity photon, so its mass and lifetime are different. Today is about bare excitons.
+The key variable is Q, the momentum of the whole pair. Exciton Berry curvature is defined in Q, not in the electron momentum k.
+For questions: At low density, when pairs do not overlap, excitons behave approximately as bosons; at high density the fermionic constituents matter again.
+Convention: electron at k + Q/2, valence state at k − Q/2, so the pair carries total momentum Q and k labels the relative motion. Each exciton state gives a band E_S(Q).
 Bosonic statistics alone gives none of condensation, topological order or protected transport.
 
-### 11. From electron–hole pairs to exciton bands.  
+### 11. Solving for excitons at finite momentum Q.  
 
-[1:20] The method that turns electron bands into exciton bands.
-First line: an exciton state at centre-of-mass momentum Q is a superposition of electron–hole pairs. c† creates an electron in conduction band c at k + Q/2; c removes an electron from valence band v at k − Q/2, which leaves the hole. The coefficients A are the exciton envelope in the space of pairs. In my calculation there are two conduction and two valence bands, so four transitions at every k, and k runs over the whole Brillouin zone, so both valleys are in the same matrix.
-Second line: the Bethe–Salpeter equation in the Tamm–Dancoff approximation. The diagonal is the pair energy E_c(k+Q/2) − E_v(k−Q/2). K^d is the direct term: the screened Coulomb attraction between electron and hole, which binds them. K^x is the exchange term: the electron–hole pair annihilating and re-creating, which is repulsive; the factor 2 is for spin singlets. Exchange can transfer the pair between valleys, so it couples K and K′ excitons.
-Output: exciton energies E_S(Q) — the exciton bands — and the weights A. A point to keep in mind: the coefficients A are defined relative to a choice of phase for each electronic Bloch state, so the geometry cannot be obtained from A alone. It needs A together with the Bloch states. I will come back to this in the results.
-The structure is the standard one (see ABINIT and Sauer–Pedersen); the specific kernels are in Appendix C.
+[1:20] To include electron–hole interactions, I solve the Bethe–Salpeter equation using the electronic states from the tight-binding Hamiltonian.
+(Top line.) An exciton at momentum Q is a superposition of electron–hole pairs, with the electron at k plus Q over two and the hole at k minus Q over two. With two conduction and two valence bands there are four transitions at each k, and both valleys are in the same matrix.
+(Second line.) The equation has three parts. First, the independent electron–hole excitation energies on the diagonal. Second, the screened Coulomb attraction, which binds the pair. Third, electron–hole exchange, which is repulsive and can move the pair between valleys, so it couples K and K-prime excitons.
+(Right.) Why finite Q? Exciton Berry curvature describes how the exciton states change with Q, so I need solutions on a grid of Q around zero, not only at Q equals zero. (Box.) And the weights A alone are not enough: I also need the Bloch states they multiply.
+For questions: First line: c† creates an electron in conduction band c at k + Q/2; c removes an electron from valence band v at k − Q/2, which leaves the hole. The coefficients A are the exciton wavefunction in the space of pairs.
+Second line: Bethe–Salpeter equation in the Tamm–Dancoff approximation. Diagonal: E_c(k+Q/2) − E_v(k−Q/2). K^d: direct term, the screened attraction. K^x: exchange, the pair annihilating and re-creating; the factor 2 is for spin singlets.
+Gauge: each A is defined relative to an arbitrary phase of each Bloch state, so the Berry curvature cannot be obtained from A alone; it needs A together with the Bloch states (slide 17).
+The structure is the standard one (ABINIT, Sauer–Pedersen); the kernels I use are in Appendix C.
 
 ### 12. Bright, dark, and a field-driven crossing.  
 
-[1:10] Bright and dark excitons; this is published work by Sauer and Pedersen (PRB 105, 115416), a DFT-based Bethe–Salpeter calculation for biased bilayer graphene.
-Bright excitons couple to normally incident light; dark ones do not. In the rotationally symmetric picture the band pseudospin contributes angular momentum ∓2 in K and K′, so a 1s exciton has total angular momentum ±2 and is dark, while light needs ±1; trigonal warping relaxes this weakly (Appendix B).
-Their figure shows the absorption spectrum at fields from 60 to 300 mV/Å. At low field the lowest exciton is mostly dark; near 240 mV/Å a bright state crosses below it. The crossing position is nearly the same for suspended and hBN-encapsulated samples. This is their result, not mine.
-My own model gives one consistent data point, shown in the box: at U = 100 meV the lowest exciton doublet has only about 0.14 of the dipole strength of the brightest of the six lowest states, on a coarse 456-point check grid. I did not sweep the field, so I make no claim about where a crossing occurs in my model. Note also that their field in mV/Å and my U are not directly interchangeable because of screening.
-One line to connect back to the WS₂ experiment: there too, dark excitons turned out to matter, as the internal source that feeds the spin currents. The microscopic reason is different — in WS₂ the dark state has an out-of-plane dipole that couples to TM-like waveguide modes; in bilayer graphene darkness comes from the angular-momentum selection rule — but the lesson is the same: in a real device the dark states cannot be ignored.
+[1:10] One more piece of published physics. Bright excitons couple to light; dark excitons do not. In bilayer graphene, the lowest exciton is mostly dark because of an angular-momentum selection rule. Sauer and Pedersen showed that near 240 millivolts per ångström a bright state moves below it. This crossing changes which state couples to light; on its own, it is not a topological transition.
+(Box.) My model is consistent with the dark character: at my bias, the lowest pair has only about fourteen percent of the dipole strength of the brightest low-lying state. I did not sweep the field, so I make no claim about a crossing.
+And a link back to WS₂: there, too, dark excitons turned out to matter, for a different microscopic reason.
+For questions: Sauer and Pedersen, PRB 105, 115416 (2022): DFT-based Bethe–Salpeter calculation for biased bilayer graphene. Their figure shows absorption from 60 to 300 mV/Å. The crossing position is nearly the same for suspended and hBN-encapsulated samples. This is their result, not mine.
+Selection rule: in the rotationally symmetric picture the band pseudospin contributes angular momentum ∓2 in K and K′, so a 1s exciton has total angular momentum ±2 and is dark, while normal-incidence light needs ±1; trigonal warping relaxes this weakly (Appendix B).
+My number: ≈ 0.14 of the dipole strength of the brightest of the six lowest states, on a coarse 456-point check grid. Their field in mV/Å and my U are not directly interchangeable because of screening.
+In WS₂ the dark state has an out-of-plane dipole that couples to TM-like waveguide modes; in bilayer graphene darkness comes from the angular-momentum selection rule.
 
-### 13. Electron valley Chern numbers are established.  
+### 13. Electronic valley Chern numbers are established.  
 
-[0:15] Here is the pivot. Electron valley Chern numbers in biased bilayer graphene are established physics. The research question is whether the excitons — the bound, neutral composites — have topology or quantum geometry of their own, in their own momentum Q.
-The rest of the talk is my calculation. Six slides: the model, the exciton energies, the curvature result, why it has to be done in a non-Abelian way, the numerical checks, and what it does and does not tell us about topological excitons. Then one slide on where it could lead.
+[0:15] So the electronic valley Chern numbers are established. The question is whether the excitons have Berry curvature of their own. The next six slides are my calculation.
+For questions: Six slides: the calculation, the exciton energies, the exciton Berry curvature, why it is non-Abelian, the numerical checks, and the interpretation. Then one slide on possible applications.
 
-### 14. What was computed.  
+### 14. From the Hamiltonian to exciton Berry curvature.  
 
-[1:00] This is the calculation I carried out. Read the top row left to right.
-1. Electronic Hamiltonian: the four-orbital lattice model from the previous section, over the whole Brillouin zone, not just a patch around K.
-2. Diagonalize it at every k: energies and Bloch eigenvectors for two valence and two conduction bands, in both valleys. The k grid is non-uniform: it covers the full zone and is much denser around K and K′, because the low-energy valleys are narrow. A coarse uniform grid does not resolve them and gives wrong exciton energies.
-3. Build and solve the finite-Q BSE. Four interband transitions per k point. The direct attraction is screened by a static RPA polarization computed from the same electronic states, resolved by layer, so the intra- and interlayer interactions are screened differently. Exchange is included for spin singlets, with 19 reciprocal-lattice vectors (37 checked). The largest problem has 7920 coupled pair states and is solved with a block Davidson method; it was checked against dense diagonalization on a smaller grid.
-4. Take the two lowest exciton states. They form a nearly degenerate doublet, well separated from the rest.
-5. Compute gauge-covariant overlaps between exciton states at neighbouring Q, multiply them around small squares in Q: Wilson loops.
-6. Their eigenphases give the eigenvalues of the 2×2 non-Abelian Berry curvature.
-Parameters on the right: standard hoppings; U = +100 meV as the working point; κ = 4.5 a uniform dielectric environment; 3.35 Å layer spacing; 0.6 Å Gaussian orbital radius as a short-distance form factor. These are assumptions of the model, not measured properties of a fabricated device. U is set directly; gates and anisotropic hBN are not modelled.
+[1:00] I implemented the numerical calculations in Python. (Point along the row.) First, I construct the four-orbital tight-binding Hamiltonian and diagonalize it to get the electronic energies and Bloch eigenstates. I then construct the finite-Q Bethe–Salpeter Hamiltonian, with screened direct attraction and exchange, and solve it for the exciton energies and wavefunctions. The largest calculation couples nearly eight thousand electron–hole configurations.
+From the solutions I identify the lowest, nearly degenerate exciton doublet, and calculate its non-Abelian Berry curvature using gauge-covariant Wilson loops. (Right.) The parameters are standard model values, not a specific device.
+For questions: Code: Python with NumPy and SciPy, written for this project (BLG_multiband_Berry).
+Largest calculation: 1980 k points × 4 transitions = 7920 coupled electron–hole configurations, solved with an iterative block Davidson method and checked against dense diagonalization on a smaller grid.
+The k grid covers the full zone and is much denser around K and K′, because the low-energy valleys are narrow; a coarse uniform grid gives wrong exciton energies.
+Screening: static RPA polarization from the same electronic states, resolved by layer, so intra- and interlayer interactions are screened differently. Exchange for spin singlets with 19 reciprocal-lattice vectors (37 checked).
+Parameters: γ₀ = 3.0, γ₁ = 0.40, γ₃ = 0.30 eV; a = 2.46 Å; U = +100 meV; κ = 4.5 (uniform dielectric environment); layer spacing 3.35 Å; Gaussian orbital radius 0.6 Å as a short-distance form factor. Neutral, T = 0; gates and anisotropic hBN are not modelled.
 
-### 15. Excitons are bound, and come in pairs.  
+### 15. The lowest excitons form a bound, nearly degenerate pair.  
 
-[1:00] Left: the energy ladder at Q = 0. Right: how the energy changes when the whole exciton moves.
-Say it simply: the lowest exciton sits at 70 meV; you need 23 meV more to tear it apart into a free electron and hole; and the lowest level is really two states with the same energy, one from each valley. The next states are 9 meV higher, so this pair is well isolated. On the right, the pair rises as Q grows, like a particle with mass, and the two partners split slightly away from Q = 0 because exchange couples the valleys. The right panel is the 864-point grid, so it starts at 70.8 rather than 70.0.
-Details if asked. First result: the exciton energies at Q = 0, from the most refined run — 1980 k points in the BSE, screening computed on 5712 k points.
-The lowest exciton lies at 70.016 meV. The lowest free electron–hole pair energy on the same discrete grid is 92.790 meV. So, relative to that threshold, the exciton is bound by 22.77 meV. I quote the threshold of the discretized model deliberately: it is the consistent reference for a binding energy within this calculation. Practically: about 70 meV for the excitation and about 23 meV of binding.
-The two lowest states are almost exactly degenerate: their splitting at Q = 0 is 1.3 × 10⁻⁹ eV, a nano-electron-volt, which is numerically zero for our purposes. Physically they are the K-like and K′-like excitons, related by time reversal, mixed by exchange.
-The next exciton level is 9.3 meV higher at Q = 0. Including the corners of the standard Wilson loop around Q = 0 (side 1.5 × 10⁻³ Å⁻¹) the minimum separation is 9.25 meV, and over the whole local map it never drops below 9.0 meV. This gap is what makes the doublet a well-defined two-dimensional subspace — the precondition for the curvature calculation.
-These are numerical results of the model on the previous slide, with its assumed parameters; they are not measurements and not GW-corrected.
+[1:00] The first result is the exciton energies. (Left.) The lowest excitation is at about seventy milli-electron-volts, and the binding energy is about twenty-three: the energy needed to separate the electron and hole. The lowest level is really two nearly degenerate states, one K-like and one K-prime-like, split by only about a nano-electron-volt.
+The next exciton states are nine milli-electron-volts higher, so this pair is well separated from the rest. That separation is what lets me treat the pair as one well-defined subspace. (Right.) When the exciton moves, its energy rises like a particle with mass, and the two states split slightly.
+For questions: Most refined run: 1980 k points in the BSE, screening on 5712 k points. Lowest exciton 70.016 meV; lowest free electron–hole pair on the same grid 92.790 meV; binding 22.77 meV relative to that discrete threshold, the consistent reference within this calculation.
+Splitting of the doublet at Q = 0: 1.3 × 10⁻⁹ eV. The K-like and K′-like excitons are related by time reversal and mixed by exchange.
+Separation to the next exciton: 9.32 meV at Q = 0, 9.25 meV including the corners of the standard Wilson loop, and at least 9.0 meV over the whole local map.
+The right panel uses the 864-point grid, so it starts at 70.8 meV. Model results with assumed parameters; not measurements and not GW-corrected.
 
-### 16. The lowest excitons curve in opposite ways in the two valleys.  
+### 16. Opposite Exciton Berry Curvature in the Two Valleys.  
 
-[1:30] The central result. Plain version first.
-Berry curvature measures how the quantum state of the exciton twists as its momentum changes. Here the twist is large, about 730 square ångström, and it has opposite signs in the two valleys: K-valley excitons blue, K′-valley excitons red. Each tile is one point I computed; the strongest twist is at Q = 0, the centre tile, and it stays the same sign across the patch.
-Because the two lowest excitons have exactly the same energy, I treat them together as a pair. That gives two curvature values, λ₋ and λ₊, which is what the map titles say.
-Technical version, if asked.
-For the lowest two-state exciton subspace I compute the 2×2 non-Abelian Berry curvature matrix F_xy(Q). Its two eigenvalues at Q = 0 are approximately −7.3 × 10² Å² and +7.3 × 10² Å². The most refined number — 1980 k points and the smallest Wilson loop, side 3.75 × 10⁻⁴ Å⁻¹ — is ∓733.85 Å². I quote it as 7.3 × 10² because the numerical uncertainty is far larger than the last decimals.
-For scale: Berry curvature has units of area; √734 Å² ≈ 27 Å, which is a length of the order of an exciton size in this system. It is large compared with typical electron Berry curvatures near the band edge of strongly gapped materials, but I would not compare magnitudes across definitions without care.
-Valley structure: each eigenvalue comes with an eigenvector inside the doublet. Measuring how much of that eigenvector sits in valley K versus K′ gives valley polarizations +0.999912 and −0.999912. So λ₋ belongs to an essentially pure K exciton and λ₊ to an essentially pure K′ exciton. That is what "opposite valley-associated excitonic geometry" means: K-like and K′-like excitons have opposite Berry curvature, as time reversal requires, and the calculation resolves this even though exchange mixes the valleys in the energy eigenstates.
-The map: 5 × 5 points with |Qx| and |Qy| up to 0.008 Å⁻¹ — under 0.7 percent of the distance from Γ to K even at the corners. It uses the 864-point grid, hence 741 at the centre rather than 734. The curvature is largest at Q = 0 and falls to 300–480 Å² at the other points; the sampling is too coarse to resolve the profile between points, so I show discrete tiles, not a smooth surface.
-Two cautions, written on the slide. These are eigenvalues of a matrix for a two-dimensional subspace, not the curvatures of exciton band 1 and band 2. And this is a local calculation around Γ, not over the whole exciton Brillouin zone.
+[1:30] This is the central result. (Point to the two maps.) Each tile is one Q point I calculated, and its colour is set by the calculated value. Blue means negative Berry curvature, red means positive, and stronger colour means a larger magnitude. The exciton Berry curvature is largest at Q equals zero, about seven hundred and thirty square ångström, and it has opposite signs in the two valleys.
+The two lowest excitons are nearly degenerate, so their Berry curvature is calculated together. The result is a two-by-two Berry-curvature matrix, and its two eigenvalues, lambda-minus and lambda-plus, are the two maps. Each eigenvalue belongs to a state that is more than ninety-nine point nine percent in one valley: the left map is the K-like state, the right map the K-prime-like state. So the K-like and K-prime-like excitons have opposite Berry curvature, as time-reversal symmetry requires.
+Two cautions. These are eigenvalues for a two-state subspace, not Berry curvatures of two separate bands. And the calculation covers a small region near Q equals zero, not the full exciton Brillouin zone.
+For questions: Most refined value at Q = 0: λ∓ = ∓733.85 Å² (1980 k points, smallest Wilson loop, side 3.75 × 10⁻⁴ Å⁻¹). I quote ≈ 730 Å² because the numerical uncertainty is much larger than the last digits.
+The map: 5 × 5 points with |Qₓ|, |Q_y| ≤ 0.008 Å⁻¹, under 0.7 % of Γ–K even at the corners, on the 864-point grid, hence 741 Å² at the centre. Off-centre values 312–483 Å². Tile colours are the calculated values on a fixed ±800 Å² scale; no interpolation between points.
+Valley polarization of the two eigenvectors: +0.999912 (λ₋, K) and −0.999912 (λ₊, K′), measured at Q = 0.
+Scale: √734 Å² ≈ 27 Å, a length of the order of the exciton size here.
+Bias reversal U → −U (456-point grid only): the same pair of values, with the valley assignment swapped. Links on the slide: bias reversal check and single states vs doublet (Appendix C).
 
-### 17. Follow the pair, not the individual states.  
+### 17. Because the two lowest excitons are nearly degenerate, we calculate the Berry curvature of their combined subspace.  
 
-[1:00] Why the calculation has to be non-Abelian. This is one of the main messages.
-The two lowest excitons are degenerate to 10⁻⁹ eV at Q = 0. Near a degeneracy, the individual energy eigenvectors are not smooth functions of Q: a tiny change of Q can rotate the lowest state into the second one. Sorting states by energy therefore does not follow a single physical branch. The cartoon shows this: the green disc is the two-dimensional subspace, which moves smoothly; the dark arrow, the sorted lowest state, points in very different directions at nearby Q.
-The numbers confirm it. Around the smallest loop at Q = 0, the overlap of the sorted lowest state with itself drops to 0.012 — it is almost orthogonal to its neighbour — so its ordinary (Abelian) Berry phase is meaningless there. For the pair as a whole, the smallest singular value of the overlap matrix is at least 0.9996 everywhere on the map: the subspace is transported perfectly well.
-So I treat the doublet as one object. The overlap matrix M_ST(Q,Q′) at the top is the correct gauge-covariant overlap between exciton states: the BSE weights A of the two states, times the overlap of the electron Bloch states at k+Q/2 and k+Q′/2, times the overlap of the valence Bloch states at k−Q′/2 and k−Q/2, summed over all band pairs. The raw coefficients A alone are not enough: each A is defined relative to an arbitrary phase of each Bloch state, and those phases only cancel when the Bloch overlaps are included. Differentiating A directly would give a gauge-dependent, wrong answer.
-From each M take the closest unitary matrix via the SVD, multiply around a small square: that is the Wilson loop W. With the convention A = i⟨X|∇_Q X⟩, the eigenphases of W divided by the loop area give the eigenvalues of the curvature matrix F_xy. A U(2) rotation inside the doublet changes W and F only by conjugation, so the eigenvalues are basis-independent; this was tested with random U(2) rotations.
-Contrast at the bottom: the doublet has eigenvalues of ±7.3 × 10² Å², while the individual exchange-mixed energy branches, away from the central degeneracy, have curvature below 4 × 10⁻⁷ Å² at all tested points — compatible with zero. A natural reading, which I offer as interpretation: exchange makes the energy eigenstates nearly equal mixtures of K and K′, whose opposite curvatures cancel. The geometry lives in the valley-resolved combinations, not in the energy branches. A single-branch number from an earlier one-valley model cannot simply be assigned to either mixed branch.
+[1:00] Why calculate the Berry curvature of the pair? Because the two states are nearly degenerate, a single energy eigenstate is not a smooth function of Q. (Point to the discs.) A tiny step in Q can rotate the lowest state almost entirely into the other one, so its own Berry phase is ill-defined. The two-state subspace, the green disc, changes smoothly.
+(Top.) So I compute overlaps between exciton states at neighbouring Q, including the electron and hole Bloch states, so arbitrary phases cancel. Multiplying them around a small square gives a Wilson loop, and its eigenphases give the Berry-curvature eigenvalues. (Box.) The subspace gives about plus and minus seven hundred and thirty square ångström; the single energy branches give Berry curvature compatible with zero.
+For questions: Overlap diagnostics: around the smallest loop at Q = 0, the overlap of the lowest energy state with itself drops to 0.012, so its Abelian Berry phase is meaningless there. For the two-state subspace, the smallest singular value of the overlap matrix M is at least 0.9996 everywhere on the map.
+M_ST(Q,Q′) = BSE weights of the two states × electron Bloch overlap (k+Q/2, k+Q′/2) × valence Bloch overlap (k−Q′/2, k−Q/2), summed over band pairs. Differentiating A directly would give a gauge-dependent answer.
+From each M take the closest unitary via the SVD and multiply around a small square: the Wilson loop W. With A = i⟨X|∇_Q X⟩, the eigenphases of W divided by the loop area give the eigenvalues of the Berry-curvature matrix F_xy. A U(2) rotation inside the doublet conjugates W and F, so the eigenvalues are basis-independent; tested with random U(2) rotations.
+Single exchange-mixed branches, away from the central degeneracy: |Ω| < 4 × 10⁻⁷ Å² at all tested points. Interpretation: exchange makes the energy eigenstates nearly equal K/K′ mixtures, whose opposite Berry curvatures cancel.
 
-### 18. Stable under refinement and gauge changes.  
+### 18. Stable under grid refinement and gauge changes.  
 
-[0:30] How much should we trust 7.3 × 10² Å²?
-Panel (a): refining the electronic k grid of the BSE at a fixed loop side of 1.5 × 10⁻³ Å⁻¹. 456 points give 771.3 Å², 864 give 741.5, 1980 give 735.9. The change is 30 Å² for the first refinement and 5.5 Å² for the second, so the scale 7.3–7.4 × 10² Å² is stable, but the value is not converged to the last digit. The exciton energy over the same refinement goes from 71.0 to 70.0 meV.
-Panel (b): at 1980 points, halving the loop side twice: 735.9, 734.9, 733.8 Å². A finite Wilson loop measures the average curvature flux through the square; the curvature is peaked at Q = 0, so smaller loops approach the local value at the centre from above. That is why the most refined local estimate, 733.85 Å², is slightly below the fixed-loop numbers.
-Right column, the checks. The result is gauge-invariant as it must be: assigning random phases to all electronic Bloch states changes the curvature by 6 × 10⁻¹⁰ Å²; random U(2) rotations of the exciton doublet change the eigenvalues by about 10⁻⁹ Å². Refining the screening grid from level 7 to 8 changes |λ| by 0.002 Å² and the energy by 0.003 meV. Doubling the reciprocal-lattice sum in the exchange changes |λ| by 0.0006 Å². The doublet remains at least 9.0 meV below the third state over the whole map, so the two-state subspace is well defined everywhere it was used. The iterative eigensolver reproduces dense diagonalization on a test grid.
-What I do not claim: full convergence of the k grid, and above all that the number survives once the physical approximations — static screening, no GW, Tamm–Dancoff, model orbitals — are removed. Numerical convergence within a model is not agreement with experiment.
+[0:30] Can we trust the number? Refining the grid moves it from about 770 to 740 to 736 square ångström, so the scale is stable, although not converged to the last digit. Random gauge changes leave it unchanged.
+[cut if late] What remains are the physical approximations, such as static screening.
+For questions: (a) Fixed loop side 1.5 × 10⁻³ Å⁻¹: 771.3 (456 k), 741.5 (864 k), 735.9 Å² (1980 k). The exciton energy over the same refinement goes from 71.0 to 70.0 meV.
+(b) At 1980 k, halving the loop side twice: 735.9, 734.9, 733.8 Å². A finite Wilson loop measures the average Berry-curvature flux through the square; the Berry curvature peaks at Q = 0, so smaller loops approach the local value from above.
+Gauge checks: random phases of all Bloch states change the Berry curvature by 6 × 10⁻¹⁰ Å²; random U(2) rotations of the doublet change the eigenvalues by about 10⁻⁹ Å².
+Screening grid level 7 → 8: Δ|λ| ≈ 0.002 Å², energy 0.003 meV. Exchange sum 19 → 37 reciprocal vectors: Δ|λ| ≈ 0.0006 Å². Doublet ≥ 9.0 meV below the third state over the whole map. Iterative solver reproduces dense diagonalization.
+Not claimed: full k-grid convergence, or survival of the number once static screening, no GW, Tamm–Dancoff and model orbitals are replaced. Convergence within a model is not agreement with experiment.
 
-### 19. Topological excitons? What this does and does not show.  
+### 19. What we calculated, and what remains open.  
 
-[0:45] Back to the question: can we have topological excitons in biased bilayer graphene?
-What the model shows. One: the lowest exciton doublet has substantial, nontrivial Berry curvature, with eigenvalues of about ±7.3 × 10² Å² near Q = 0. Two: the curvature eigenvectors are almost purely K or K′, so this is valley-contrasting geometry of the excitons — the exciton analogue of the electron valley structure, but now computed for the bound composite in its own momentum. Three: reversing the bias swaps the valley assignment of the two signs; this was tested once, on a coarser grid.
-What it does not show. Four: the trace of the curvature matrix, λ₊ + λ₋, is zero to 6 × 10⁻⁹ Å² over the map. The total Chern number of the doublet is the integral of that trace, so nothing here suggests a net Chern number; opposite eigenvalues are what time reversal leads one to expect. Five: the curvature was computed only in a small square patch around Γ. A global invariant — say a valley-resolved exciton Chern number — would need the curvature over the whole exciton Brillouin zone, with the doublet isolated everywhere, or a Wilson-loop spectrum on closed paths. That has not been done. Six: no edge-state calculation and no transport calculation or measurement exist.
-So my answer is the boxed sentence. We have computed substantial, valley-contrasting non-Abelian exciton Berry curvature in a model of biased bilayer graphene. Whether this becomes a nontrivial global excitonic topological phase, or a measurable anomalous transport signature — for example a valley-selective sideways drift when the valleys are populated unequally — remains open.
-Footer: the main approximations. No GW, no dynamic screening, no spin–orbit coupling or triplets, no phonons or disorder, no full ab initio dielectric matrix, no calibrated device. I do not claim a topological exciton insulator.
-Which brings me back to the devices from the beginning: could this geometry ever be used?
+[0:45] Back to the question. What I calculated: opposite Berry-curvature eigenvalues of about seven hundred and thirty square ångström, strong valley polarization, and a nearly degenerate lowest doublet that is well separated from other states.
+What remains open: I calculated the Berry curvature only near Q equals zero, so I have not calculated a Chern number or any global invariant. There is no transport calculation or measurement yet, and no device model. So: substantial, valley-contrasting exciton Berry curvature; topology in the strong sense remains open.
+For questions: The trace λ₊ + λ₋ of the Berry-curvature matrix is zero to 6 × 10⁻⁹ Å² on the local map, as time-reversal symmetry suggests. A Chern number of the doublet would be the integral of the trace over the whole exciton Brillouin zone; a local zero does not determine it, and it has not been calculated.
+A valley-resolved exciton invariant would need the Berry curvature over the whole exciton Brillouin zone, with the doublet isolated everywhere, or a Wilson-loop spectrum on closed paths.
+Bias reversal: tested once, on the 456-point grid. No edge-state or transport calculation, and no measurement.
+Not in the model: GW corrections, dynamic screening, spin–orbit coupling, triplets, phonons and disorder, a full ab initio dielectric response, a calibrated device environment. I do not claim a topological exciton insulator.
 
 ### 20. Can exciton geometry steer information?  
 
-[1:15] So where could this lead? I want to be careful here: these are research directions, not results.
-Direction A: valley-dependent exciton transport. In the semiclassical picture, a wavepacket in a band with Berry curvature picks up a sideways velocity when a force acts on it, proportional to the curvature. Our two valleys have opposite curvature, so a packet prepared in K and one prepared in K′ would drift to opposite sides, like the cartoon. To turn that into a prediction I would need three things: the non-Abelian wavepacket dynamics of the doublet, because the curvature lives in the pair, not in one band; a realistic force on a neutral exciton, for example a field gradient, strain or a dielectric pattern; and the intervalley coherence and relaxation, because exchange mixes K and K′, so a valley-polarized packet will not stay polarized for ever.
-Direction B: electrically tunable bilayer-graphene exciton-polaritons, the route of Duarte and colleagues but starting from our exciton states. The next quantities are the optical transition dipoles of these states, the light–matter coupling to a given cavity, the detuning, the Hopfield mixing and the losses. Then one could ask whether the bias-tunable polaritons inherit any of the valley-contrasting geometry, for example in their polarization response.
-Connecting back to the start: spin has been carried 60 to 92 microns in perovskite and WS₂ polaritons; valley routing works in an engineered perovskite lattice; bilayer graphene has been coupled ultrastrongly to a cavity; and theory by Thompson and colleagues predicts that exciton quantum geometry can enhance exciton diffusion. None of that is in bilayer graphene with intrinsic exciton geometry yet. That is the opening.
+[1:15] Could this ever be useful? These are proposed research directions, not results.
+(Left.) Direction A, valley-dependent exciton transport. Under a suitable force, Berry curvature adds a velocity perpendicular to the force. Since the K-like and K-prime-like excitons have opposite Berry curvature, they would drift to opposite sides. Because the lowest excitons form a nearly degenerate doublet, a complete treatment needs non-Abelian wavepacket dynamics, plus a realistic force on a neutral exciton and the rate of intervalley mixing.
+(Right.) Direction B, electrically tunable exciton-polaritons. If these excitons couple to cavity photons, the gate could tune the polariton energies. The next calculations would be the optical dipole matrix elements, the light–matter coupling, and the losses.
+(Bottom.) Spin and valley transport already work in other materials, and bilayer graphene already works in cavities. Intrinsic exciton Berry curvature in bilayer graphene is the missing piece.
+For questions: A: in the semiclassical picture the anomalous velocity is perpendicular to the force and proportional to the Berry curvature. Possible forces on a neutral exciton: a field gradient, strain, or a dielectric pattern. Exchange mixes K and K′, so a valley-polarized packet will not stay polarized; the intervalley coherence and relaxation times decide whether a drift survives.
+B: the route of Duarte and colleagues, but starting from these exciton states: optical transition dipoles, light–matter coupling to a given cavity, detuning, Hopfield mixing and linewidths. The lowest doublet is optically weak (slide 12), so brighter states may dominate the coupling. One could then ask whether the polaritons inherit any valley-contrasting geometry, for example in their polarization response.
+Context: spin carried 60–92 µm in perovskite and WS₂ polaritons; valley routing in an engineered perovskite lattice; bilayer graphene ultrastrongly coupled to a cavity; Thompson et al. (Nat. Commun. 2025) predict that exciton quantum geometry can enhance diffusion.
 
 ### 21. Ateno AX.  
 
-[0:20] Thirty seconds on Ateno, which I co-founded, before I close. We are building a dedicated chip for on-device 3D mapping based on Gaussian splatting, for warehouses, mines and tunnels, construction and inspection drones. The FPGA prototype renders a 1080p frame of 173,161 Gaussians; per-frame time went from 1.02 s to 262 ms in ten days. Early stage: no silicon yet, tape-out with design partners is next. The common thread with the physics: understand the structure, then put the computation where it is needed.
+[0:20] Twenty seconds on Ateno, which I co-founded. We are building a chip for on-device 3D mapping, so robots can map places where GPS fails, such as tunnels and warehouses. Our FPGA prototype became 3.9 times faster in ten days; silicon is next.
+For questions: Gaussian-splat mapping; the FPGA prototype renders a 1080p frame of 173,161 Gaussians; per-frame time went from 1.02 s to 262 ms. Early stage: no silicon yet; tape-out with design partners is next.
 
 ### 22. Can we have topological excitons in biased bilayer graphene?  
 
-[0:55] To conclude, back to the question on the cover: can we have topological excitons in biased bilayer graphene?
-Established: the electrons of biased bilayer graphene have valley Chern numbers that reverse with the bias.
-Published by others: the excitons are strongly bound and field-tunable, with bright and dark states that cross at strong field; polaritons in other materials already carry spin and valley information at room temperature, over tens of microns; and bilayer graphene has been coupled ultrastrongly to a terahertz cavity, with exciton-polaritons predicted for the optical range.
-Computed here: in a four-orbital, two-valley, finite-Q Bethe–Salpeter model with RPA screening and exchange, the lowest exciton doublet carries valley-contrasting non-Abelian Berry curvature of about ±7.3 × 10² Å² near Q = 0, stable to gauge changes and to grid refinement within the model.
-Open: whether that local geometry adds up to a global exciton invariant; whether it gives a measurable response, such as a valley-selective drift; and whether it can be used to steer excitons or polaritons in a device.
-So: excitons in this model have substantial valley-contrasting geometry; we cannot yet say they are topological in the strong sense, and the applications are a direction, not a result.
-Thank you to Dr. Marwa Mannai and to CQTS. I am happy to take questions; derivations, convergence tables and checks are in the appendix.
+[1:05] To conclude, back to the question on the cover. Established physics: the electrons of biased bilayer graphene have valley Chern numbers that reverse with the bias, and bright and dark excitons, polariton spin transport and bilayer graphene in cavities are all published. My calculated result: the lowest, nearly degenerate exciton doublet has opposite Berry curvature in the two valleys, about seven hundred and thirty square ångström near Q equals zero. Remaining questions: a global invariant, a measurable transport response, and device-level modelling.
+So, can we have topological excitons in biased bilayer graphene? We have found the hidden geometry. Whether it becomes topology is the next chapter of the tale.
+Thank you to Dr. Mannai and to CQTS. I am happy to take questions.
+For questions: Calculated in a four-orbital, two-valley, finite-Q Bethe–Salpeter model with RPA screening and exchange; stable under gauge changes and grid refinement within the model.
+Derivations, convergence tables and checks are in the appendix (slides 24–57).
 
 ### 23. Sources.  
 
@@ -218,11 +236,11 @@ Animation of the winding numbers derived on the previous slide. Left: k goes onc
 
 ### 32. Berry curvature in closed form.  
 
-For a two-band Hamiltonian d dot sigma, the Berry curvature is minus-plus one half d dot the cross product of its momentum derivatives over |d| cubed. With d = (alpha3 kx - beta(kx^2 - ky^2), -alpha3 ky - 2 beta kx ky, u) the cross product has only a z component, 4 beta^2 k^2 - alpha3^2, and the triple product is u times that. Hence the closed form. Two corollaries: the curvature is odd in U, so reversing the bias reverses the valley Hall response while the energies are even; and the curvature changes sign on the ring k = alpha3 / 2 beta, which is where the lobes in the Berry-curvature animation come from.
+For a two-band Hamiltonian d dot sigma, the Berry curvature is minus-plus one half d dot the cross product of its momentum derivatives over |d| cubed. With d = (alpha3 kx - beta(kx^2 - ky^2), -alpha3 ky - 2 beta kx ky, u) the cross product has only a z component, 4 beta^2 k^2 - alpha3^2, and the triple product is u times that. Hence the closed form. Two corollaries: the Berry curvature is odd in U, so reversing the bias reverses the valley Hall response while the energies are even; and the Berry curvature changes sign on the ring k = alpha3 / 2 beta, which is where the lobes in the Berry-curvature animation come from.
 
 ### 33. Valley Chern number, integrated.  
 
-Integrate the curvature over the plane at gamma3 = 0, where it is independent of theta. The angular integral gives 2 pi; the radial integral is minus-plus 2 u beta squared times integral of k cubed over (u^2 + beta^2 k^4)^(3/2). Substituting t = beta k^2 turns it into minus-plus u times integral of t over (u^2 + t^2)^(3/2), whose antiderivative is minus 1 over root(u^2 + t^2). Evaluated from 0 to infinity this gives minus-plus u over |u|, so C = minus-plus sgn U. K-prime has the opposite sign by time reversal, so the net charge Chern number vanishes; what survives is a valley Chern number.
+Integrate the Berry curvature over the plane at gamma3 = 0, where it is independent of theta. The angular integral gives 2 pi; the radial integral is minus-plus 2 u beta squared times integral of k cubed over (u^2 + beta^2 k^4)^(3/2). Substituting t = beta k^2 turns it into minus-plus u times integral of t over (u^2 + t^2)^(3/2), whose antiderivative is minus 1 over root(u^2 + t^2). Evaluated from 0 to infinity this gives minus-plus u over |u|, so C = minus-plus sgn U. K-prime has the opposite sign by time reversal, so the net charge Chern number vanishes; what survives is a valley Chern number.
 
 ### 34. Why γ₃ cannot change it.  
 
@@ -268,41 +286,41 @@ Backup: the full convergence record. All rows are from the JSON output files. Th
 
 ### 44. Checks of gauge invariance and numerics.  
 
-Backup: the individual checks, all from the output files. Re-solving the BSE after random phases on every electronic eigenvector changes the energies only at machine precision, and the curvature by 6 × 10⁻¹⁰ Å²; random U(2) rotations of the exciton pair change the curvature eigenvalues by ~10⁻⁹ Å². The Hamiltonian satisfies H(k+G) = D†(G) H(k) D(G) with the orbital phase matrix to 6 × 10⁻¹⁵ eV, and reduces to my continuum Hamiltonian near K to 10⁻¹¹ eV. I independently rebuilt every Wilson loop of the map from the stored raw 2×2 overlap matrices: agreement to 6 × 10⁻¹⁰ Å².
+Backup: the individual checks, all from the output files. Re-solving the BSE after random phases on every electronic eigenvector changes the energies only at machine precision, and the Berry curvature by 6 × 10⁻¹⁰ Å²; random U(2) rotations of the exciton pair change the Berry-curvature eigenvalues by ~10⁻⁹ Å². The Hamiltonian satisfies H(k+G) = D†(G) H(k) D(G) with the orbital phase matrix to 6 × 10⁻¹⁵ eV, and reduces to my continuum Hamiltonian near K to 10⁻¹¹ eV. I independently rebuilt every Wilson loop of the map from the stored raw 2×2 overlap matrices: agreement to 6 × 10⁻¹⁰ Å².
 One important caveat: invariance under phases and U(2) rotations does not mean independence of every convention. Exciton Berry curvature depends on which point of the pair is used as the coordinate — electron, hole or centre — and on the orbital embedding. I use the symmetric centre and the embedding τ = (0, δ1, δ1, 2δ1) throughout; results with other conventions would differ by well-understood terms (see Exciton Berryology).
 
 ### 45. Reversing U swaps the valleys, not the pair of values.  
 
 Optional results slide: bias reversal. On the 456-point check grid at loop side 1.5 × 10⁻³ Å⁻¹, U = +100 meV gives λ₋ = −771.27 Å² with a K-polarized eigenvector and λ₊ = +771.27 Å² K′-polarized. At U = −100 meV the values are identical but the valley assignment is swapped: now the negative eigenvalue is K′-like. So the bias reverses the valley-associated sign — just as it reverses the electron valley Chern numbers — while the unordered pair {−λ, +λ} stays the same. This is one reverse-bias test, not a field sweep; I do not draw any curve of λ versus U.
-Second check on the same grid: switching exchange off changes |λ| from 771.3 to 764.8 Å², under 1%, and makes the valley polarization even purer (0.999998). So the curvature belongs to the valley-resolved excitons formed by the direct attraction; exchange's main role is to mix K and K′ in the energy eigenstates, which is exactly why the single-branch curvature comes out near zero.
+Second check on the same grid: switching exchange off changes |λ| from 771.3 to 764.8 Å², under 1%, and makes the valley polarization even purer (0.999998). So the Berry curvature belongs to the valley-resolved excitons formed by the direct attraction; exchange's main role is to mix K and K′ in the energy eigenstates, which is exactly why the single-branch Berry curvature comes out near zero.
 
 ### 46. The subspace is smooth where its states are not.  
 
 Backup for results slide 4. Left map: for each small loop, the smallest overlap between the energy-sorted lowest state at neighbouring corners. It is 0.98–0.998 away from the centre, but 0.012 for the loop around Q = 0: there the sorted state jumps, so its Abelian Berry phase is undefined. Right map: the smallest singular value of the 2×2 overlap matrix of the doublet, which is at least 0.99956 everywhere: the two-dimensional subspace is transported smoothly.
 Right panel: the lowest four exciton levels along Qx on the 864-point grid. Levels 1 and 2 are split by exchange by only 0.05–0.17 meV on the local map, while the third level is about 9 meV higher. The doublet therefore must be treated as a unit near Γ.
-Away from the centre, where single-branch links are healthy, the Abelian curvature of each branch is below 3.5 × 10⁻⁷ Å² — compatible with zero on this grid — in sharp contrast to the ±300–480 Å² eigenvalues of the doublet at the same points.
+Away from the centre, where single-branch links are healthy, the Abelian Berry curvature of each branch is below 3.5 × 10⁻⁷ Å² — compatible with zero on this grid — in sharp contrast to the ±300–480 Å² eigenvalues of the doublet at the same points.
 
 ### 47. What would turn local geometry into a topological claim.  
 
 These are the next steps, in rough priority order, and the questions I would like to discuss.
-Global topology first: the present curvature is local. To speak of a topological exciton phase we need the curvature, or Wilson-loop spectra, over the whole exciton Brillouin zone, and we need to know where the doublet stays isolated from higher states; a valley-resolved Chern number only makes sense if the valley decomposition stays well defined.
+Global topology first: the present Berry curvature is local. To speak of a topological exciton phase we need the Berry curvature, or Wilson-loop spectra, over the whole exciton Brillouin zone, and we need to know where the doublet stays isolated from higher states; a valley-resolved Chern number only makes sense if the valley decomposition stays well defined.
 Bias: repeat at several U values, and connect U to an applied field with a realistic screening model; that also lets us connect to the published dark–bright crossing.
 Physics and numerics: the listed approximations, each of which could change magnitudes.
 Observable: in a time-reversal-symmetric system the two valleys cancel in any Hall-like response, so an anomalous drift needs valley imbalance, for example from circularly polarized excitation; we should estimate its size. Edge states require a ribbon or domain-wall calculation.
 
 ### 48. Two different Berry curvatures, one composite.  
 
-Concept slide from the proposal, updated. Panel a is the curvature of one electron band over electron momentum k. Panel b is the exciton as a bound composite. Panel c is now computed: the eigenvalues of the 2×2 non-Abelian curvature of the lowest exciton doublet over the pair momentum Q (results slide 3). The key point survives: exciton geometry is a separate quantity and had to be calculated, not read off from electron valley Chern numbers.
+Concept slide from the proposal, updated. Panel a is the Berry curvature of one electron band over electron momentum k. Panel b is the exciton as a bound composite. Panel c is now computed: the eigenvalues of the 2×2 non-Abelian Berry curvature of the lowest exciton doublet over the pair momentum Q (results slide 3). The key point survives: exciton geometry is a separate quantity and had to be calculated, not read off from electron valley Chern numbers.
 
 ### 49. Exciton Berry curvature, defined.  
 
-Superseded. This was the proposal before the calculation: an Abelian, single-band exciton curvature with the electron at k + Q and the hole at k, to be evaluated with Fukui–Hatsugai–Suzuki plaquettes. The calculation showed that the lowest exciton states form a nearly degenerate doublet, so a single-band Abelian curvature is not well defined near Q = 0. The actual calculation uses the symmetric pair coordinate and non-Abelian Wilson loops for the doublet (results slides 1 and 4, Appendix C). Kept for the record.
+Superseded. This was the proposal before the calculation: an Abelian, single-band exciton Berry curvature with the electron at k + Q and the hole at k, to be evaluated with Fukui–Hatsugai–Suzuki plaquettes. The calculation showed that the lowest exciton states form a nearly degenerate doublet, so a single-band Abelian Berry curvature is not well defined near Q = 0. The actual calculation uses the symmetric pair coordinate and non-Abelian Wilson loops for the doublet (results slides 1 and 4, Appendix C). Kept for the record.
 
 ### 50. Three levels, three kinds of evidence.  
 
 These three claims are often blurred, and each needs different evidence. Ordinary diffusion needs no geometry at all. Sideways drift needs exciton Berry curvature, and edge transport needs a true topological invariant plus modes that survive disorder. None of them has been shown for this project.
 
-### 51. What nonzero exciton curvature would do.  
+### 51. What exciton Berry curvature would do.  
 
 An exciton is neutral, but if it has an out-of-plane dipole then a spatial gradient of the perpendicular field pushes it in-plane. If an isolated exciton branch has nonzero Berry curvature, that push could produce a sideways velocity, like a Hall effect without charge. This is our proposal, the two valleys would cancel unless populated unequally, and the animation is a schematic rather than a result.
 

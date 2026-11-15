@@ -23,7 +23,7 @@ Sviatoslav Gladyshev · for review by Dr. Marwa Mannai · CQTS, NYU Abu Dhabi ·
 | Binding energy relative to that threshold | 22.8 meV | same |
 | Splitting of the lowest doublet | 1.3 × 10⁻⁹ eV | same |
 | Gap from the doublet to the third state | 9.32 meV at Q = 0; 9.25 meV including the δQ = 1.5 × 10⁻³ Å⁻¹ loop corners; ≥ 9.03 meV over the local map | same; map on 864 k |
-| Curvature eigenvalues of the doublet | λ± ≈ ±7.3 × 10² Å²; ∓733.85 Å² at δQ = 3.75 × 10⁻⁴ Å⁻¹ | 1980 k, RPA 7 |
+| Berry-curvature eigenvalues of the doublet | λ± ≈ ±7.3 × 10² Å²; ∓733.85 Å² at δQ = 3.75 × 10⁻⁴ Å⁻¹ | 1980 k, RPA 7 |
 | Valley polarization of the eigenvectors | +0.99991 (λ₋, K) and −0.99991 (λ₊, K′) | same |
 | Trace λ₊ + λ₋ on the local map | ≤ 5.8 × 10⁻⁹ Å² | 864 k |
 | Single exchange-mixed branches, off-centre | \|Ω\| ≤ 3.5 × 10⁻⁷ Å² (compatible with zero) | 864 k map |
@@ -35,8 +35,8 @@ Gauge checks: random electronic phases change λ by 6 × 10⁻¹⁰ Å²; random
 
 ## Interpretation
 
-- **Shown, in this model.** The lowest exciton doublet has substantial, valley-locked non-Abelian Berry curvature near Γ: the K-like and K′-like combinations carry opposite curvature, and the bias reverses which valley carries which sign. The individual energy eigenstates are nearly equal K/K′ mixtures because of exchange, and their curvature is near zero. The geometry lives in the doublet, not in a single branch.
-- **Not shown.** A net Chern number: the trace vanishes locally, so the eigenvalues are opposite as time reversal suggests. A global exciton invariant: only |Qₓ|, |Q_y| ≤ 0.008 Å⁻¹ was computed (under 0.7 % of Γ–K even at the corners). Exciton edge states and topological or anomalous transport.
+- **Shown, in this model.** The lowest exciton doublet has substantial, valley-locked non-Abelian Berry curvature near Γ: the K-like and K′-like combinations carry opposite Berry curvature, and the bias reverses which valley carries which sign. The individual energy eigenstates are nearly equal K/K′ mixtures because of exchange, and their Berry curvature is near zero. The geometry lives in the doublet, not in a single branch.
+- **Not shown.** Any Chern number or global invariant. The trace of the Berry-curvature matrix vanishes on the local map, as time reversal suggests, but a local zero does not determine the integral over the exciton Brillouin zone, and that integral has not been calculated. Only |Qₓ|, |Q_y| ≤ 0.008 Å⁻¹ was computed (under 0.7 % of Γ–K even at the corners). Exciton edge states and topological or anomalous transport.
 - **Proposed wording.** “Our calculations reveal substantial, valley-contrasting non-Abelian excitonic Berry curvature in a model of biased bilayer graphene. Whether this leads to a nontrivial global excitonic topological phase or measurable anomalous transport remains an open question.”
 
 ## Caveats to check

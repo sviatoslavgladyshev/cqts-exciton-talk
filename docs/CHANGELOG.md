@@ -1,3 +1,50 @@
+# Changelog — fourth revision: clarity for a mixed audience (November 2026)
+
+Goal: about 15–20 % easier to follow on first hearing, with the same physics, equations and numbers. Deck: still 57 slides; main talk 1–22 (20:00), references 23, backup 24–57. No numerical result was changed or added.
+
+## Throughout
+- **"Berry curvature" in full everywhere**: electronic, exciton and non-Abelian Berry curvature; Berry-curvature matrix and eigenvalues. Applied to slide text, captions, alt text, all presenter notes (main and backup), `SCRIPT.md`, `SPEAKER_NOTES.md`, `RESULTS_SUMMARY.md` and `APPLICATIONS.md`.
+- **Script and notes are now one text.** Each main-slide `<aside>` starts with its timing cue and the spoken text of `SCRIPT.md` word for word, then *For questions:* with the technical detail and the precise numbers moved off the slides. Slide 2 keeps its original note.
+- **No trace → Chern inference.** Slides, notes and docs now say that a locally vanishing trace of the Berry-curvature matrix does not determine a global Chern number, which has not been calculated.
+
+## Slides
+| # | Slide (`id`) | Change |
+|---|---|---|
+| 3 | `devices` | One-line **Takeaway** per experiment replaces the descriptive sentence; "Not:" distinctions kept |
+| 4 | `shang` | Rebuilt right column: 92 µm headline, three short steps (bright excitons, dark excitons, optical spin Hall effect), **Why it matters**; orange box now says it does not test our mechanism |
+| 5 | `why-blg` | Shorter captions; same figures and caveats |
+| 6 | `bbg-hamiltonian` | Legend for the four orbitals, γ₀, γ₁, γ₃ and ±U/2; Hamiltonian and g(k) kept |
+| 7 | `platform` | Parabolic dispersion, gap opening, **Mexican hat**, and why the Bloch eigenstates matter for excitons |
+| 8 | `berry` | Title "Electronic Berry curvature flips with the bias."; one-line definition; box separating electronic (k) from exciton (Q) Berry curvature |
+| 11 | `bse-main` | Title "Solving for excitons at finite momentum Q."; the three BSE terms numbered; **Why finite Q?** |
+| 12 | `dark-bright` | States that a bright–dark crossing is not by itself a topological transition |
+| 14 | `res-model` | **"Numerical calculations implemented in Python"** label with a small Python mark; six numbered workflow steps (Hamiltonian → diagonalize → BSE Hamiltonian → solve → lowest doublet → exciton Berry curvature) with the same build and flow animations; "≈ 8,000 coupled electron–hole configurations"; parameters condensed to two muted lines |
+| 15 | `res-energies` | Title "The lowest excitons form a bound, nearly degenerate pair."; ≈ 70 meV, ≈ 23 meV binding, 9.3 meV to higher excitons |
+| 16 | `res-curvature` | **Numbers removed from all 50 tiles**; colours unchanged and data-driven (diverging scale ±800 Å² applied to `lattice_local_map.npz`, as in `tools/make_result_figures.py`); same pop-in animation, axes, colour bar and Q = 0 outline. Title "Opposite Exciton Berry Curvature in the Two Valleys"; single summary "≈ ±730 Å²" (∓733.8 moved to notes); map labels "Non-Abelian Berry-curvature eigenvalue λ₋ — K-like state" / "λ₊ — K′-like state"; legend, joint-calculation and near-Q = 0 statements |
+| 17 | `res-nonabelian` | Title is the takeaway: "Because the two lowest excitons are nearly degenerate, we calculate the Berry curvature of their combined subspace."; equations and Wilson-loop construction kept; overlap diagnostics (0.012, 0.9996, 4 × 10⁻⁷ Å²) moved to notes |
+| 18 | `res-validation` | Convergence plots kept; checks stated qualitatively (gauge invariance, U(2) invariance, screening/exchange, isolation, solver); small residuals moved to notes; remaining approximations named |
+| 19 | `res-meaning` | **What we calculated** / **What remains open** (global topology, transport response, device modelling); no Chern inference |
+| 20 | `steer` | A: transverse velocity from Berry curvature under a force, non-Abelian dynamics for the doublet. B: cavity coupling, optical dipole matrix elements, light–matter coupling, losses, and the weak lowest doublet. Still labelled as proposals |
+| 22 | `takeaway` | Established physics / Our calculated results / Remaining questions |
+| 13, 51, backup | | Wording only (Berry curvature, "Electronic valley Chern numbers") |
+
+Unchanged: slide 2, the exciton animation (slide 9), Ateno (21, note shortened to 20 s), references, all equations and figures, presenter mode, navigation, phone remote.
+
+## Timing
+Cover 0:25 and conclusion 1:05 (were 0:20 and 0:55); devices 0:55 and bands 0:55 (were 1:00 and 1:05). Total still 20:00. Script: about 2,170 spoken words, roughly 110 words a minute.
+
+## Tools
+- `tools/make_speaker_notes.py` regenerates `docs/SPEAKER_NOTES.md` from the `<aside>` notes.
+
+## Checks
+- All 57 slides rendered at 1920 × 1080 in headless Chromium after their build animations: no overflow (the Ateno zoom remains the known false positive) and no console errors. Slides 3–8, 11–20, 22, 33, 44 and 51 were also inspected visually.
+- Presenter notes: the **N** panel shows the new note on all 22 main slides; navigation, jump by number, the grid (57 thumbnails, none broken), all 22 `data-go` links and the remote page load correctly.
+- No numbers in the slide 16 tiles; the tile colours were checked against `DIVERGE((λ/800+1)/2)` applied to `lattice_local_map.npz`.
+- No bare "curvature" is left in slide text, notes or docs (only the file name `res-curvature-map.png`).
+- Thumbnails regenerated for the 20 slides whose content changed.
+
+---
+
 # Changelog — third revision: applications (November 2026)
 
 Prompted by Dr. Marwa Mannai's suggestion to address the physical applications of the work, starting from Shang et al., *Nat. Mater.* (2026).
