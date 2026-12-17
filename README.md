@@ -82,7 +82,6 @@ latex/                  LaTeX source of added equations (results-equations.tex f
 tools/                  make_result_figures.py (plots from the calculation outputs), make_equations.py (renders eq-r-*.png),
                         make_speaker_notes.py (rebuilds docs/SPEAKER_NOTES.md from the <aside> notes)
 docs/                   talk script, speaker notes, changelog, results summary for review, applications context and next steps
-PROMPT.md               prompt for asking an AI assistant to edit or extend this deck
 ```
 
 ## Credits
